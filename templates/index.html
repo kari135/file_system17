@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Файловая система</title>
+</head>
+<div style="margin: 20px 0;">
+    <a href="/analytics">
+        📊 Открыть аналитику файлов
+    </a>
+</div>
+<body>
+    <h1>Файловая система</h1>
+
+        <h2>Поиск файлов</h2>
+
+<form action="/" method="GET">
+    <input
+        type="text"
+        name="q"
+        placeholder="Введите название файла"
+        value="{{ search_query }}"
+    >
+
+    <label for="file_type">Тип файла:</label>
+    <select name="file_type" id="file_type">
+        <option value="">Все типы</option>
+
+        {% for file_type in file_types %}
+            <option
+                value="{{ file_type }}"
+                {% if selected_type == file_type %}selected{% endif %}
+            >
+                {{ file_type }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <label for="sort">Сортировка:</label>
+    <select name="sort" id="sort">
+        <option value="date" {% if sort_by == "date" %}selected{% endif %}>
+            Сначала новые
+        </option>
+        <option value="name" {% if sort_by == "name" %}selected{% endif %}>
+            По имени
+        </option>
+        <option value="size" {% if sort_by == "size" %}selected{% endif %}>
+            По размеру
+        </option>
+    </select>
+
+    <button type="submit">Применить</button>
+    <a href="/">Сбросить</a>
+</form>
+
+    <h2>Загрузить файл</h2>
+
+<form action="/upload" method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <button type="submit">Загрузить</button>
+</form>
+
+    <h2>Список файлов</h2>
+
+    {% if files %}
+        <table border="1" cellpadding="8">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th>Тип</th>
+                    <th>Размер, байт</th>
+                    <th>Дата добавления</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for file in files %}
+                    <tr>
+                        <td>{{ file.id }}</td>
+                        <td>{{ file.original_name }}</td>
+                        <td>{{ file.file_type or "Не указан" }}</td>
+                        <td>{{ file.size }}</td>
+                        <td>{{ file.created_at.strftime("%d.%m.%Y %H:%M") }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Файлов пока нет.</p>
+    {% endif %}
+</body>
+</html>
