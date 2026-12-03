@@ -6,6 +6,7 @@ from app import create_app
 from app.extensions import db
 from app.models import FileRecord
 
+
 @pytest.fixture
 def client(tmp_path):
     app = create_app()
@@ -29,12 +30,14 @@ def client(tmp_path):
         db.session.remove()
         db.drop_all()
 
+
 def test_get_files(client):
     response = client.get("/api/files")
 
     assert response.status_code == 200
     assert "files" in response.json
     assert "count" in response.json
+
 
 def test_post_file(client):
     response = client.post(
@@ -50,6 +53,7 @@ def test_post_file(client):
 
     assert response.status_code == 201
     assert response.json["file"]["original_name"] == "test.txt"
+
 
 def test_put_file(client):
     with client.application.app_context():
@@ -70,6 +74,7 @@ def test_put_file(client):
 
     assert response.status_code == 200
     assert response.json["file"]["original_name"] == "new.txt"
+
 
 def test_delete_file(client):
     with client.application.app_context():

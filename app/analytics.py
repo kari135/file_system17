@@ -3,6 +3,7 @@ from sqlalchemy import func
 from app.extensions import db
 from app.models import FileRecord
 
+
 def get_file_statistics():
     """Возвращает общую статистику файлов."""
 

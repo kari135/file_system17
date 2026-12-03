@@ -15,6 +15,7 @@ from app.extensions import db
 from app.models import FileRecord
 from app.analytics import get_file_statistics
 
+
 def register_routes(app):
     @app.route("/analytics", methods=["GET"])
     def analytics():
@@ -154,7 +155,7 @@ def register_routes(app):
         file_path = os.path.join(
             upload_folder,
             storage_name,
-)
+        )
 
         uploaded_file.save(file_path)
 

@@ -5,6 +5,7 @@ from flask import Flask
 from app.config import Config
 from app.extensions import db, migrate
 
+
 def create_app():
     project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 

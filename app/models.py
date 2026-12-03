@@ -18,6 +18,7 @@ file_tags = db.Table(
     ),
 )
 
+
 class Folder(db.Model):
     __tablename__ = "folders"
 
@@ -32,6 +33,7 @@ class Folder(db.Model):
 
     def __repr__(self):
         return f"<Folder {self.name}>"
+
 
 class FileRecord(db.Model):
     __tablename__ = "files"
@@ -66,6 +68,7 @@ class FileRecord(db.Model):
 
     def __repr__(self):
         return f"<FileRecord {self.original_name}>"
+
 
 class Tag(db.Model):
     __tablename__ = "tags"

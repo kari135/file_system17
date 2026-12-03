@@ -3,6 +3,7 @@ from app.extensions import db
 from app.models import FileRecord
 from app.analytics import get_file_statistics
 
+
 def test_file_statistics(tmp_path):
     app = create_app()
 
