@@ -3,9 +3,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [lab5-storage-interface]
   pull_request:
-    branches: [main]
+    branches: [lab5-storage-interface]
 
 jobs:
   tests:
