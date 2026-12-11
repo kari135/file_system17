@@ -196,18 +196,8 @@ def show_documentation():
     print(path.read_text(encoding="utf-8"))
 
 
+
 if __name__ == "__main__":
-    from pathlib import Path
+    main()
 
-    path = Path(__file__).parent / "docs" / "expert_system.md"
-
-    print("\n" + "=" * 80)
-    print("ЭКСПЕРТНАЯ СИСТЕМА «ФАЙЛОВЫЙ МЕНЕДЖЕР»")
-    print("ВАРИАНТ 17 — УРОВЕНЬ 3")
-    print("=" * 80)
-
-    if path.exists():
-        print(path.read_text(encoding="utf-8"))
-    else:
-        print("Файл docs/expert_system.md не найден!")
     
