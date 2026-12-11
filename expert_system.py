@@ -180,5 +180,34 @@ def recommend_file_record(file_record):
 
     # Выполняем продукционный вывод
     return run_expert_system(facts)
+def show_documentation():
+    from pathlib import Path
+
+    path = Path("docs/expert_system.md")
+
+    if not path.exists():
+        print("Документ expert_system.md не найден!")
+        return
+
+    print("\n" + "=" * 70)
+    print("ДОКУМЕНТАЦИЯ ЭКСПЕРТНОЙ СИСТЕМЫ")
+    print("=" * 70)
+
+    print(path.read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
-    main()
+    from pathlib import Path
+
+    path = Path(__file__).parent / "docs" / "expert_system.md"
+
+    print("\n" + "=" * 80)
+    print("ЭКСПЕРТНАЯ СИСТЕМА «ФАЙЛОВЫЙ МЕНЕДЖЕР»")
+    print("ВАРИАНТ 17 — УРОВЕНЬ 3")
+    print("=" * 80)
+
+    if path.exists():
+        print(path.read_text(encoding="utf-8"))
+    else:
+        print("Файл docs/expert_system.md не найден!")
+    
