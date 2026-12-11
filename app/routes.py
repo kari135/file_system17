@@ -14,6 +14,7 @@ from werkzeug.utils import secure_filename
 from app.extensions import db
 from app.models import FileRecord
 from app.analytics import get_file_statistics
+from expert_system import recommend_file_record
 
 
 def register_routes(app):
@@ -277,4 +278,35 @@ def register_routes(app):
         return jsonify({
             "message": "Файл и его запись удалены",
             "id": file_id,
+        })
+        
+    @app.route(
+        "/api/files/expert-recommendations",
+        methods=["GET"],
+    )
+    
+    @app.route("/api/files/recommendations", methods=["GET"])
+    def api_expert_recommendations():
+        """Получение рекомендаций экспертной системы."""
+
+        files = FileRecord.query.order_by(
+            FileRecord.created_at.desc()
+        ).all()
+
+        results = []
+
+        for file_record in files:
+            result = recommend_file_record(file_record)
+
+            results.append({
+                "id": file_record.id,
+                "original_name": file_record.original_name,
+                "size": file_record.size,
+                "recommendation": result["recommendation"],
+                "applied_rules": result["applied_rules"],
+            })
+
+        return jsonify({
+            "count": len(results),
+            "results": results,
         })
